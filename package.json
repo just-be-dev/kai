@@ -1,13 +1,31 @@
 {
   "name": "kai",
-  "module": "index.ts",
   "type": "module",
   "private": true,
-  "devDependencies": {
-    "@types/bun": "latest",
-    "@typescript/native-preview": "^7.0.0-dev.20260118.1"
+  "scripts": {
+    "dev": "vite dev",
+    "deploy": "vite build && wrangler deploy",
+    "types": "wrangler types"
   },
-  "peerDependencies": {
-    "typescript": "^5"
+  "dependencies": {
+    "@ai-sdk/react": "^3",
+    "@cloudflare/ai-chat": "^0.0.3",
+    "agents": "^0.3.3",
+    "ai": "^6",
+    "fast-xml-parser": "^5",
+    "react": "^19",
+    "react-dom": "^19",
+    "workers-ai-provider": "^3",
+    "zod": "^3"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1",
+    "@cloudflare/workers-types": "^4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "typescript": "^5",
+    "vite": "^7",
+    "wrangler": "^4"
   }
 }

@@ -1,0 +1,35 @@
+name = "kai"
+main = "src/server.ts"
+compatibility_date = "2025-12-17"
+compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "ORCHESTRATOR"
+class_name = "OrchestratorAgent"
+
+[[durable_objects.bindings]]
+name = "EMAIL_AGENT"
+class_name = "EmailAgent"
+
+[[durable_objects.bindings]]
+name = "CALENDAR_AGENT"
+class_name = "CalendarAgent"
+
+[[durable_objects.bindings]]
+name = "TASK_AGENT"
+class_name = "TaskAgent"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["OrchestratorAgent", "EmailAgent", "CalendarAgent", "TaskAgent"]
+
+[vars]
+FASTMAIL_JMAP_URL = "https://api.fastmail.com/jmap/session"
+FASTMAIL_CALDAV_URL = "https://caldav.fastmail.com"
