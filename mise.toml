@@ -1,5 +1,6 @@
 [tools]
 bun = "1.3.6"
+node = "22"
 
 [hooks]
 postinstall = "bun install"
@@ -12,21 +13,21 @@ experimental = true
 pin = true
 
 [tasks.check]
-description = "Type check with tsgo"
-run = "bunx tsgo -p ."
-
-[tasks."check:verbose"]
-description = "Type check with extended diagnostics"
-run = "bunx tsgo -p . --extendedDiagnostics"
+description = "Type check"
+run = "npx tsc --noEmit"
 
 [tasks.dev]
 description = "Run development server"
-run = "bun --hot index.ts"
+run = "wrangler dev"
 
-[tasks.test]
-description = "Run tests"
-run = "bun test"
+[tasks.build]
+description = "Build frontend and worker"
+run = "vite build && wrangler deploy --dry-run"
 
-[tasks.start]
-description = "Start production server"
-run = "bun index.ts"
+[tasks.deploy]
+description = "Deploy to Cloudflare"
+run = "vite build && wrangler deploy"
+
+[tasks.types]
+description = "Generate Cloudflare types"
+run = "wrangler types"
